@@ -1,0 +1,18 @@
+base_locale: en_US.UTF-8
+base_timezone: Etc/UTC
+
+base_apt_mirror: http://deb.debian.org/debian
+base_apt_security_mirror: http://security.debian.org/debian-security
+base_apt_components:
+  - main
+  - non-free-firmware
+
+base_packages:
+  - htop
+  - lm-sensors
+  - nvme-cli
+  - smartmontools
+
+# SSH is reachable only from these networks; at least one entry is required.
+base_ssh_allow_ipv4: []
+base_ssh_allow_ipv6: []

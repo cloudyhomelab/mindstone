@@ -1,0 +1,33 @@
+- name: Write deb822 APT sources
+  ansible.builtin.template:
+    src: debian.sources.j2
+    dest: /etc/apt/sources.list.d/debian.sources
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Remove legacy sources.list
+  ansible.builtin.file:
+    path: /etc/apt/sources.list
+    state: absent
+
+- name: Install base packages
+  ansible.builtin.apt:
+    name: "{{ base_packages + ['unattended-upgrades'] }}"
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Enable unattended upgrades
+  ansible.builtin.copy:
+    src: 20auto-upgrades
+    dest: /etc/apt/apt.conf.d/20auto-upgrades
+    owner: root
+    group: root
+    mode: "0644"
+
+# Debian's apt-auto-removal hook keeps the running kernel and the newest
+# previous one, so autoremove prunes old kernels safely.
+- name: Remove unused packages
+  ansible.builtin.apt:
+    autoremove: true
+    purge: true

@@ -1,0 +1,17 @@
+- name: Configure APT
+  ansible.builtin.import_tasks: apt.yml
+
+- name: Configure locale
+  ansible.builtin.import_tasks: locale.yml
+
+- name: Configure time
+  ansible.builtin.import_tasks: time.yml
+
+- name: Harden SSH
+  ansible.builtin.import_tasks: ssh.yml
+
+- name: Configure firewall
+  ansible.builtin.import_tasks: firewall.yml
+
+- name: Configure storage maintenance
+  ansible.builtin.import_tasks: storage.yml

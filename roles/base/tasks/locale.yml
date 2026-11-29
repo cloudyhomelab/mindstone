@@ -1,0 +1,18 @@
+- name: Install locales
+  ansible.builtin.apt:
+    name: locales
+
+- name: Generate locale
+  community.general.locale_gen:
+    name: "{{ base_locale }}"
+
+- name: Read system locale
+  ansible.builtin.command: localectl status
+  register: base_localectl
+  changed_when: false
+  check_mode: false
+
+- name: Set system locale
+  ansible.builtin.command: localectl set-locale LANG={{ base_locale }}
+  when: ("LANG=" ~ base_locale) not in base_localectl.stdout
+  changed_when: true

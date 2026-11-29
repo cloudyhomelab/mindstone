@@ -1,0 +1,13 @@
+- name: Set timezone
+  community.general.timezone:
+    name: "{{ base_timezone }}"
+
+- name: Install timesyncd
+  ansible.builtin.apt:
+    name: systemd-timesyncd
+
+- name: Enable timesyncd
+  ansible.builtin.systemd_service:
+    name: systemd-timesyncd
+    enabled: true
+    state: started

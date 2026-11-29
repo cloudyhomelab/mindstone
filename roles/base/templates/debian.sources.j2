@@ -1,0 +1,12 @@
+# {{ ansible_managed }}
+Types: deb
+URIs: {{ base_apt_mirror }}
+Suites: {{ ansible_facts['distribution_release'] }} {{ ansible_facts['distribution_release'] }}-updates
+Components: {{ base_apt_components | join(' ') }}
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+
+Types: deb
+URIs: {{ base_apt_security_mirror }}
+Suites: {{ ansible_facts['distribution_release'] }}-security
+Components: {{ base_apt_components | join(' ') }}
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg

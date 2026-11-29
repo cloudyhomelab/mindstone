@@ -1,0 +1,23 @@
+# The user and key are provisioned by hand before Ansible runs; disabling
+# passwords without a key in place would lock the host out.
+- name: Check authorized keys of the connecting user
+  ansible.builtin.stat:
+    path: "~{{ ansible_user }}/.ssh/authorized_keys"
+  register: base_authorized_keys
+
+- name: Refuse to disable passwords without an authorized key
+  ansible.builtin.assert:
+    that:
+      - base_authorized_keys.stat.exists
+      - base_authorized_keys.stat.size > 0
+    fail_msg: "~{{ ansible_user }}/.ssh/authorized_keys is missing or empty"
+
+- name: Write SSH hardening drop-in
+  ansible.builtin.template:
+    src: sshd-hardening.conf.j2
+    dest: /etc/ssh/sshd_config.d/10-hardening.conf
+    owner: root
+    group: root
+    mode: "0644"
+    validate: /usr/sbin/sshd -t -f %s
+  notify: Reload ssh
