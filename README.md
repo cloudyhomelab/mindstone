@@ -15,6 +15,10 @@ ansible-playbook site.yml --check --diff   # preview
 ansible-playbook site.yml
 ```
 
+## Development
+
+- `pre-commit install` once per clone; commits then run `ansible-lint` (production profile)
+
 ## Roles
 
 - `base`: APT sources (deb822) and security-only unattended upgrades, locale, timezone and time sync, key-only SSH, nftables firewall, periodic TRIM, admin tools

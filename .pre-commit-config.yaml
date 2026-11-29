@@ -1,0 +1,7 @@
+repos:
+  - repo: https://github.com/ansible/ansible-lint
+    rev: v26.8.0
+    hooks:
+      - id: ansible-lint
+        # The hook manifest pins a newer interpreter than many hosts ship.
+        language_version: python3
