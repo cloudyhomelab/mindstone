@@ -1,0 +1,2 @@
+# Each entry: name, and either `dhcp: true` or address/gateway/dns/domains.
+network_interfaces: []

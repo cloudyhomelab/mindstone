@@ -1,0 +1,10 @@
+galaxy_info:
+  author: binarycodes
+  description: systemd-networkd and systemd-resolved in place of ifupdown on Debian 13
+  license: MIT
+  min_ansible_version: "2.17"
+  platforms:
+    - name: Debian
+      versions:
+        - trixie
+dependencies: []

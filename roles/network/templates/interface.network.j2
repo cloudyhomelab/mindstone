@@ -1,0 +1,22 @@
+# {{ ansible_managed }}
+[Match]
+Name={{ item.name }}
+
+[Network]
+{% if item.dhcp | default(false) %}
+DHCP=ipv4
+
+[DHCPv4]
+# The default DUID derives from machine-id; MAC keeps the lease across OS reinstalls.
+ClientIdentifier=mac
+UseHostname=no
+{% else %}
+Address={{ item.address }}
+Gateway={{ item.gateway }}
+{% for server in item.dns | default([]) %}
+DNS={{ server }}
+{% endfor %}
+{% if item.domains | default([]) %}
+Domains={{ item.domains | join(' ') }}
+{% endif %}
+{% endif %}

@@ -1,0 +1,3 @@
+# Interfaces are managed by systemd-networkd in /etc/systemd/network.
+auto lo
+iface lo inet loopback

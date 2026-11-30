@@ -1,3 +1,14 @@
 base_timezone: Europe/Helsinki
 base_ssh_allow_ipv4:
   - 10.88.0.0/24
+
+network_interfaces:
+  - name: end0
+    dhcp: true
+  - name: end1
+    address: 10.88.0.9/24
+    gateway: 10.88.0.1
+    dns:
+      - 10.88.0.1
+    domains:
+      - ip.cloudyhome.net

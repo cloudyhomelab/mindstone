@@ -1,5 +1,6 @@
-- name: Configure base system
+- name: Configure host
   hosts: all
   become: true
   roles:
     - base
+    - network

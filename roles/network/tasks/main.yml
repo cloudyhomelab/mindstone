@@ -1,0 +1,62 @@
+- name: Write networkd configuration
+  ansible.builtin.template:
+    src: interface.network.j2
+    dest: /etc/systemd/network/10-{{ item.name }}.network
+    owner: root
+    group: root
+    mode: "0644"
+  loop: "{{ network_interfaces }}"
+  loop_control:
+    label: "{{ item.name }}"
+  notify: Reboot
+
+- name: Create wait-online drop-in directory
+  ansible.builtin.file:
+    path: /etc/systemd/system/systemd-networkd-wait-online.service.d
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+# Only one port is cabled at a time; waiting for all of them stalls boot.
+- name: Wait for any interface at boot
+  ansible.builtin.copy:
+    src: wait-online-any.conf
+    dest: /etc/systemd/system/systemd-networkd-wait-online.service.d/any.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Reboot
+
+# Without this, udev's allow-hotplug still runs ifup on the ports.
+- name: Reduce ifupdown to loopback
+  ansible.builtin.copy:
+    src: interfaces
+    dest: /etc/network/interfaces
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Reboot
+
+# Disable only: stopping it now would take down the link Ansible is using.
+- name: Disable ifupdown networking
+  ansible.builtin.systemd_service:
+    name: networking
+    enabled: false
+  notify: Reboot
+
+- name: Enable systemd-networkd
+  ansible.builtin.systemd_service:
+    name: systemd-networkd
+    enabled: true
+  notify: Reboot
+
+# Installing it repoints /etc/resolv.conf at the stub resolver, which has no
+# upstream until networkd runs, so it goes last before the reboot.
+- name: Install systemd-resolved
+  ansible.builtin.apt:
+    name: systemd-resolved
+  notify: Reboot
+
+- name: Apply network changes
+  ansible.builtin.meta: flush_handlers
