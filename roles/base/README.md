@@ -2,6 +2,7 @@
 
 Base configuration for a Debian 13 host.
 
+- Hostname, mapped to `127.0.1.1` in `/etc/hosts`
 - APT sources in deb822 format; legacy `sources.list` removed
 - Security-only unattended upgrades, no automatic reboot
 - Unused packages autoremoved; Debian keeps the running and previous kernel
@@ -20,6 +21,7 @@ Base configuration for a Debian 13 host.
 
 | Variable | Default | Description |
 |---|---|---|
+| `base_hostname` | inventory hostname | Hostname |
 | `base_locale` | `en_US.UTF-8` | System locale (`LANG`) |
 | `base_timezone` | `Etc/UTC` | Timezone |
 | `base_apt_mirror` | `http://deb.debian.org/debian` | Main and updates mirror |

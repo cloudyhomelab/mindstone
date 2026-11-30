@@ -1,6 +1,6 @@
 # mindstone
 
-Ansible configuration for `risky`, a StarFive VisionFive 2 (riscv64) running Debian 13 from NVMe.
+Ansible configuration for `mindstone`, a StarFive VisionFive 2 (riscv64) running Debian 13 from NVMe.
 
 - end0: DHCP, recovery port
 - end1: static `10.88.0.9/24`, the regular address

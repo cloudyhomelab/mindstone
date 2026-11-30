@@ -1,3 +1,6 @@
+- name: Configure hostname
+  ansible.builtin.import_tasks: hostname.yml
+
 - name: Configure APT
   ansible.builtin.import_tasks: apt.yml
 

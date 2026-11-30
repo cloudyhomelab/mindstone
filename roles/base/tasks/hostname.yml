@@ -1,0 +1,14 @@
+- name: Set hostname
+  ansible.builtin.hostname:
+    name: "{{ base_hostname }}"
+    use: systemd
+
+# Debian maps the hostname to 127.0.1.1; a stale entry makes sudo warn on every call.
+- name: Map hostname to loopback
+  ansible.builtin.lineinfile:
+    path: /etc/hosts
+    regexp: '^127\.0\.1\.1\s'
+    line: "127.0.1.1\t{{ base_hostname }}"
+    owner: root
+    group: root
+    mode: "0644"
