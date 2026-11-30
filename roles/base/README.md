@@ -11,7 +11,7 @@ Base configuration for a Debian 13 host.
 - Key-only SSH, no root login
 - nftables: inbound drop except established, loopback, ICMP, DHCP replies and SSH from allowed networks; forwarding dropped
 - Periodic TRIM (`fstrim.timer`)
-- Admin tools
+- Admin tools; kitty terminfo
 
 ## Requirements
 
@@ -29,7 +29,7 @@ Base configuration for a Debian 13 host.
 | `base_apt_mirror` | `http://deb.debian.org/debian` | Main and updates mirror |
 | `base_apt_security_mirror` | `http://security.debian.org/debian-security` | Security mirror |
 | `base_apt_components` | `[main, non-free-firmware]` | APT components |
-| `base_packages` | `htop`, `lm-sensors`, `nvme-cli`, `smartmontools` | Extra packages |
+| `base_packages` | `htop`, `kitty-terminfo`, `lm-sensors`, `nvme-cli`, `smartmontools` | Extra packages |
 | `base_ssh_allow_ipv4` | `[]` | IPv4 networks allowed to reach SSH |
 | `base_ssh_allow_ipv6` | `[]` | IPv6 networks allowed to reach SSH |
 

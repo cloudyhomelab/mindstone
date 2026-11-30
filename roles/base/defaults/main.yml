@@ -11,6 +11,7 @@ base_apt_components:
 
 base_packages:
   - htop
+  - kitty-terminfo
   - lm-sensors
   - nvme-cli
   - smartmontools
