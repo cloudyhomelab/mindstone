@@ -2,6 +2,24 @@
   community.general.timezone:
     name: "{{ base_timezone }}"
 
+- name: Create systemd manager drop-in directory
+  ansible.builtin.file:
+    path: /etc/systemd/system.conf.d
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+# Without TZ, glibc stats /etc/localtime on every time call.
+- name: Point services at /etc/localtime
+  ansible.builtin.copy:
+    src: 10-timezone.conf
+    dest: /etc/systemd/system.conf.d/10-timezone.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Reexecute systemd
+
 - name: Install timesyncd
   ansible.builtin.apt:
     name: systemd-timesyncd

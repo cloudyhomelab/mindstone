@@ -7,7 +7,7 @@ Base configuration for a Debian 13 host.
 - Security-only unattended upgrades, no automatic reboot
 - No recommended or suggested packages
 - Unused packages autoremoved; Debian keeps the running and previous kernel
-- Locale and timezone, time sync with systemd-timesyncd
+- Locale and timezone, time sync with systemd-timesyncd; services get `TZ=:/etc/localtime`
 - Empty login banner: static motd emptied, dynamic motd scripts not executable
 - Key-only SSH, no root login
 - nftables: inbound drop except established, loopback, ICMP, DHCP replies and SSH from allowed networks; forwarding dropped
