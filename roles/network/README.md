@@ -5,6 +5,7 @@ systemd-networkd and systemd-resolved in place of ifupdown on Debian 13.
 - One `.network` file per interface: DHCP or static
 - DHCP uses the MAC as client ID, so the lease survives an OS reinstall
 - Boot waits for any interface, not all, so unplugged ports do not stall it
+- resolved without LLMNR or mDNS
 - Removes `ifupdown`, `isc-dhcp-client` and `/etc/network/interfaces`
 - Reboots once at the end of the role when anything changed, instead of restarting the network under the Ansible connection
 

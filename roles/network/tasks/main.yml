@@ -51,6 +51,24 @@
     enabled: true
   notify: Reboot
 
+- name: Create resolved drop-in directory
+  ansible.builtin.file:
+    path: /etc/systemd/resolved.conf.d
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+# Names resolve through DNS; LLMNR otherwise listens on every interface.
+- name: Disable LLMNR and mDNS
+  ansible.builtin.copy:
+    src: no-multicast-dns.conf
+    dest: /etc/systemd/resolved.conf.d/no-multicast-dns.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Reboot
+
 # Installing it repoints /etc/resolv.conf at the stub resolver, which has no
 # upstream until networkd runs, so it goes last before the reboot.
 - name: Install systemd-resolved
