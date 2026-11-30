@@ -1,0 +1,32 @@
+# base
+
+Base configuration for a Debian 13 host.
+
+- APT sources in deb822 format; legacy `sources.list` removed
+- Security-only unattended upgrades, no automatic reboot
+- Unused packages autoremoved; Debian keeps the running and previous kernel
+- Locale and timezone, time sync with systemd-timesyncd
+- Key-only SSH, no root login
+- nftables: inbound drop except established, loopback, ICMP, DHCP replies and SSH from allowed networks; forwarding dropped
+- Periodic TRIM (`fstrim.timer`)
+- Admin tools
+
+## Requirements
+
+- The connecting user has an SSH key in `authorized_keys`; the role fails before disabling password login otherwise
+- Collection `community.general`
+
+## Variables
+
+| Variable | Default | Description |
+|---|---|---|
+| `base_locale` | `en_US.UTF-8` | System locale (`LANG`) |
+| `base_timezone` | `Etc/UTC` | Timezone |
+| `base_apt_mirror` | `http://deb.debian.org/debian` | Main and updates mirror |
+| `base_apt_security_mirror` | `http://security.debian.org/debian-security` | Security mirror |
+| `base_apt_components` | `[main, non-free-firmware]` | APT components |
+| `base_packages` | `htop`, `lm-sensors`, `nvme-cli`, `smartmontools` | Extra packages |
+| `base_ssh_allow_ipv4` | `[]` | IPv4 networks allowed to reach SSH |
+| `base_ssh_allow_ipv6` | `[]` | IPv6 networks allowed to reach SSH |
+
+At least one SSH network is required; the role fails otherwise.

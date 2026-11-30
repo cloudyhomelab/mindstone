@@ -32,8 +32,8 @@ ansible-playbook site.yml -e ansible_host=<end0-dhcp-address>
 
 ## Roles
 
-- `base`: APT sources (deb822) and security-only unattended upgrades, locale, timezone and time sync, key-only SSH, nftables firewall, periodic TRIM, admin tools
-- `network`: systemd-networkd and systemd-resolved replace ifupdown; reboots the host when the configuration changes
+- [base](roles/base/README.md)
+- [network](roles/network/README.md)
 
 ## Out of scope
 
