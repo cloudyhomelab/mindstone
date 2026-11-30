@@ -1,0 +1,21 @@
+- name: Find dynamic motd scripts
+  ansible.builtin.find:
+    paths: /etc/update-motd.d
+    file_type: file
+  register: base_motd_scripts
+
+- name: Disable dynamic motd scripts
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    mode: "0644"
+  loop: "{{ base_motd_scripts.files }}"
+  loop_control:
+    label: "{{ item.path }}"
+
+- name: Empty static motd
+  ansible.builtin.copy:
+    content: ""
+    dest: /etc/motd
+    owner: root
+    group: root
+    mode: "0644"

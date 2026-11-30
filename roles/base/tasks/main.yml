@@ -10,6 +10,9 @@
 - name: Configure time
   ansible.builtin.import_tasks: time.yml
 
+- name: Configure login banner
+  ansible.builtin.import_tasks: motd.yml
+
 - name: Harden SSH
   ansible.builtin.import_tasks: ssh.yml
 
