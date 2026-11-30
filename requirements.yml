@@ -1,2 +1,4 @@
 collections:
   - name: community.general
+  - name: binarycodes.homelab
+    version: ">=3.0.0,<4.0.0"

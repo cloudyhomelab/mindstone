@@ -4,3 +4,4 @@
   roles:
     - base
     - network
+    - step_ca

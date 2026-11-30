@@ -1,0 +1,15 @@
+- name: Install step packages
+  binarycodes.homelab.external_package:
+    name: "{{ item.name }}"
+    version: "{{ item.version }}"
+    url: "{{ item.url }}"
+    checksum: "{{ item.checksum }}"
+  loop: "{{ step_ca_packages }}"
+  loop_control:
+    label: "{{ item.name }}"
+
+- name: Install smart card support
+  ansible.builtin.apt:
+    name:
+      - opensc
+      - pcscd

@@ -1,0 +1,16 @@
+{
+  "step_ca_packages": [
+    {
+      "name": "step-ca",
+      "version": "0.30.2-1",
+      "url": "https://github.com/cloudyhomelab/step-ca-riscv/releases/download/step-ca%2Fv0.30.2-1/step-ca_0.30.2-1_riscv64.deb",
+      "checksum": "sha256:cf36f459c60f992326bba3649db3979254a8b78819e1cbb1bbaa92032c8d874d"
+    },
+    {
+      "name": "step-cli",
+      "version": "0.31.0-1",
+      "url": "https://github.com/cloudyhomelab/step-ca-riscv/releases/download/step-cli%2Fv0.31.0-1/step-cli_0.31.0-1_riscv64.deb",
+      "checksum": "sha256:cbf2ec6c0ac4f0f3ffa279c87ce6d081982c4317d969153d61b96119b7ce32da"
+    }
+  ]
+}
