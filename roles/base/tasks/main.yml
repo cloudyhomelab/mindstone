@@ -16,6 +16,9 @@
 - name: Harden SSH
   ansible.builtin.import_tasks: ssh.yml
 
+- name: Harden kernel
+  ansible.builtin.import_tasks: sysctl.yml
+
 - name: Configure firewall
   ansible.builtin.import_tasks: firewall.yml
 

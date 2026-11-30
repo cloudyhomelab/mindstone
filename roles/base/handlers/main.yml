@@ -11,3 +11,8 @@
 - name: Reexecute systemd
   ansible.builtin.systemd_service:
     daemon_reexec: true
+
+- name: Apply sysctls
+  ansible.builtin.systemd_service:
+    name: systemd-sysctl
+    state: restarted

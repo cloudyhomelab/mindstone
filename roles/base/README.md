@@ -10,6 +10,7 @@ Base configuration for a Debian 13 host.
 - Locale and timezone, time sync with systemd-timesyncd; services get `TZ=:/etc/localtime`
 - Empty login banner: static motd emptied, dynamic motd scripts not executable
 - Key-only SSH, no root login; short login grace time, capped unauthenticated connections and sessions
+- Kernel hardening sysctls: kernel pointers, dmesg, perf, kexec, SysRq, ptrace, io_uring, ICMP redirects, source routing
 - nftables: inbound drop except established, loopback, ICMP, DHCP replies and SSH from allowed networks; forwarding dropped
 - Periodic TRIM (`fstrim.timer`)
 - Admin tools; kitty terminfo

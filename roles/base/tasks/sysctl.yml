@@ -1,0 +1,10 @@
+# kexec_load_disabled cannot be cleared and ptrace_scope cannot be lowered
+# until reboot once applied.
+- name: Write kernel hardening sysctls
+  ansible.builtin.copy:
+    src: 60-hardening.conf
+    dest: /etc/sysctl.d/60-hardening.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Apply sysctls
