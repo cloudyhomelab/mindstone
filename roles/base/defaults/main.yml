@@ -1,4 +1,5 @@
 base_hostname: "{{ inventory_hostname }}"
+base_domain: ""
 base_locale: en_US.UTF-8
 base_timezone: Etc/UTC
 

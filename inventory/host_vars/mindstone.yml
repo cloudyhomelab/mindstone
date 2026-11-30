@@ -1,3 +1,4 @@
+base_domain: ip.cloudyhome.net
 base_timezone: Europe/Helsinki
 base_ssh_allow_ipv4:
   - 10.88.0.0/24

@@ -8,7 +8,7 @@
   ansible.builtin.lineinfile:
     path: /etc/hosts
     regexp: '^127\.0\.1\.1\s'
-    line: "127.0.1.1\t{{ base_hostname }}"
+    line: "127.0.1.1\t{{ (base_hostname ~ '.' ~ base_domain ~ '\t') if base_domain else '' }}{{ base_hostname }}"
     owner: root
     group: root
     mode: "0644"
