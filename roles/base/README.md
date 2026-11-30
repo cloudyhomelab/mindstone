@@ -5,6 +5,7 @@ Base configuration for a Debian 13 host.
 - Hostname, mapped to `127.0.1.1` in `/etc/hosts` with the FQDN first when a domain is set
 - APT sources in deb822 format; legacy `sources.list` removed
 - Security-only unattended upgrades, no automatic reboot
+- No recommended or suggested packages
 - Unused packages autoremoved; Debian keeps the running and previous kernel
 - Locale and timezone, time sync with systemd-timesyncd
 - Key-only SSH, no root login

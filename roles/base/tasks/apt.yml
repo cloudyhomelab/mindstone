@@ -11,6 +11,14 @@
     path: /etc/apt/sources.list
     state: absent
 
+- name: Skip recommended and suggested packages
+  ansible.builtin.copy:
+    src: 90no-recommends
+    dest: /etc/apt/apt.conf.d/90no-recommends
+    owner: root
+    group: root
+    mode: "0644"
+
 - name: Install base packages
   ansible.builtin.apt:
     name: "{{ base_packages + ['unattended-upgrades'] }}"
