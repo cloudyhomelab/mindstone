@@ -9,6 +9,9 @@ base_apt_components:
   - main
   - non-free-firmware
 
+# Unattended upgrades reboot at this time (HH:MM) when a package needs it.
+base_upgrade_reboot_time: "04:00"
+
 base_packages:
   - htop
   - kitty-terminfo

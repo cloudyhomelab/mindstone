@@ -1,0 +1,14 @@
+// {{ ansible_managed }}
+
+// Replace Debian's default list, which leaves out -updates.
+#clear Unattended-Upgrade::Origins-Pattern;
+Unattended-Upgrade::Origins-Pattern {
+    "origin=Debian,codename=${distro_codename},label=Debian";
+    "origin=Debian,codename=${distro_codename}-updates,label=Debian";
+    "origin=Debian,codename=${distro_codename}-security,label=Debian-Security";
+};
+
+// A new kernel only takes effect after a reboot.
+Unattended-Upgrade::Automatic-Reboot "true";
+Unattended-Upgrade::Automatic-Reboot-WithUsers "true";
+Unattended-Upgrade::Automatic-Reboot-Time "{{ base_upgrade_reboot_time }}";

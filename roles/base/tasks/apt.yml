@@ -33,6 +33,14 @@
     group: root
     mode: "0644"
 
+- name: Configure unattended upgrade origins and reboot
+  ansible.builtin.template:
+    src: 52unattended-upgrades-local.j2
+    dest: /etc/apt/apt.conf.d/52unattended-upgrades-local
+    owner: root
+    group: root
+    mode: "0644"
+
 # Debian's apt-auto-removal hook keeps the running kernel and the newest
 # previous one, so autoremove prunes old kernels safely.
 - name: Remove unused packages
