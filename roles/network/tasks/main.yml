@@ -28,22 +28,22 @@
     mode: "0644"
   notify: Reboot
 
-# Without this, udev's allow-hotplug still runs ifup on the ports.
-- name: Reduce ifupdown to loopback
-  ansible.builtin.copy:
-    src: interfaces
-    dest: /etc/network/interfaces
-    owner: root
-    group: root
-    mode: "0644"
+# Neither package stops networking or dhclient on removal, so this is safe
+# over the link Ansible is using; the reboot drops the old DHCP client.
+- name: Remove ifupdown and dhclient
+  ansible.builtin.apt:
+    name:
+      - ifupdown
+      - isc-dhcp-client
+    state: absent
+    purge: true
+    autoremove: true
   notify: Reboot
 
-# Disable only: stopping it now would take down the link Ansible is using.
-- name: Disable ifupdown networking
-  ansible.builtin.systemd_service:
-    name: networking
-    enabled: false
-  notify: Reboot
+- name: Remove ifupdown configuration
+  ansible.builtin.file:
+    path: /etc/network/interfaces
+    state: absent
 
 - name: Enable systemd-networkd
   ansible.builtin.systemd_service:
