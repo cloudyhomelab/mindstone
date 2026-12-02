@@ -24,6 +24,16 @@ table inet filter {
 {% if base_ssh_allow_ipv6 %}
         ip6 saddr { {{ base_ssh_allow_ipv6 | join(', ') }} } tcp dport 22 accept
 {% endif %}
+{% for rule in base_firewall_allow %}
+
+        # {{ rule.name }}
+{% if rule.ipv4 | default([]) %}
+        ip saddr { {{ rule.ipv4 | join(', ') }} } {{ rule.proto }} dport {{ rule.port }} accept
+{% endif %}
+{% if rule.ipv6 | default([]) %}
+        ip6 saddr { {{ rule.ipv6 | join(', ') }} } {{ rule.proto }} dport {{ rule.port }} accept
+{% endif %}
+{% endfor %}
     }
 
     chain forward {

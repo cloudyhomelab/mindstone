@@ -22,3 +22,6 @@ base_packages:
 # SSH is reachable only from these networks; at least one entry is required.
 base_ssh_allow_ipv4: []
 base_ssh_allow_ipv6: []
+
+# Further inbound services. Each entry: name, port, proto (tcp/udp), and ipv4 and/or ipv6 source networks.
+base_firewall_allow: []
