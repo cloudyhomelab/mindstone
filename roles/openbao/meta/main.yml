@@ -1,0 +1,10 @@
+galaxy_info:
+  author: binarycodes
+  description: OpenBao server on a Debian 13 riscv64 host
+  license: MIT
+  min_ansible_version: "2.17"
+  platforms:
+    - name: Debian
+      versions:
+        - trixie
+dependencies: []

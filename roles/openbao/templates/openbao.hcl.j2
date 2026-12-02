@@ -1,0 +1,17 @@
+# {{ ansible_managed }}
+
+ui = true
+api_addr = "{{ openbao_api_addr }}"
+
+# The packaged unit grants no CAP_IPC_LOCK and sets MemorySwapMax=0 instead.
+disable_mlock = true
+
+storage "pebbledb" {
+  path = "/opt/openbao/data"
+}
+
+listener "tcp" {
+  address       = "{{ openbao_listen_address }}:{{ openbao_port }}"
+  tls_cert_file = "{{ openbao_tls_cert_file }}"
+  tls_key_file  = "{{ openbao_tls_key_file }}"
+}

@@ -5,3 +5,4 @@
     - base
     - network
     - step_ca
+    - openbao

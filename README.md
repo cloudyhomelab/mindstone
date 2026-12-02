@@ -35,6 +35,7 @@ ansible-playbook site.yml -e ansible_host=<end0-dhcp-address>
 - [base](roles/base/README.md)
 - [network](roles/network/README.md)
 - [step_ca](roles/step_ca/README.md)
+- [openbao](roles/openbao/README.md)
 
 ## Out of scope
 
