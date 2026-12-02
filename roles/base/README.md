@@ -4,7 +4,7 @@ Base configuration for a Debian 13 host.
 
 - Hostname, mapped to `127.0.1.1` in `/etc/hosts` with the FQDN first when a domain is set
 - APT sources in deb822 format; legacy `sources.list` removed
-- Unattended upgrades from stable, `-updates` and `-security`; automatic reboot at a set time when an upgrade needs it
+- Unattended upgrades from stable, `-updates` and `-security`; automatic reboot currently off
 - No recommended or suggested packages
 - Unused packages autoremoved; Debian keeps the running and previous kernel
 - Locale and timezone, time sync with systemd-timesyncd; services get `TZ=:/etc/localtime`
@@ -31,5 +31,5 @@ Base configuration for a Debian 13 host.
 | `base_apt_mirror` | `http://deb.debian.org/debian` | Main and updates mirror |
 | `base_apt_security_mirror` | `http://security.debian.org/debian-security` | Security mirror |
 | `base_apt_components` | `[main, non-free-firmware]` | APT components |
-| `base_upgrade_reboot_time` | `04:00` | Time of the automatic reboot after an upgrade that needs one |
+| `base_upgrade_reboot_time` | `04:00` | Time of the automatic reboot after an upgrade that needs one; unused while the reboot is off |
 | `base_packages` | `htop`, `kitty-terminfo`, `lm-sensors`, `nvme-cli`, `smartmontools` | Extra packages |
