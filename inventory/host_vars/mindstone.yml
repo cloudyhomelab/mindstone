@@ -1,7 +1,5 @@
 base_domain: ip.cloudyhome.net
 base_timezone: Europe/Helsinki
-base_ssh_allow_ipv4:
-  - 10.88.0.0/24
 
 network_interfaces:
   - name: end0
@@ -13,3 +11,5 @@ network_interfaces:
       - 10.88.0.1
     domains:
       - ip.cloudyhome.net
+
+openbao_listen_address: 10.88.0.9

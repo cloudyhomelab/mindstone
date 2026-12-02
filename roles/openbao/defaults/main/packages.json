@@ -1,0 +1,8 @@
+{
+  "openbao_package": {
+    "name": "openbao",
+    "version": "2.7.3",
+    "url": "https://github.com/openbao/openbao/releases/download/v2.7.3/openbao_2.7.3_linux_riscv64.deb",
+    "checksum": "sha256:efcfe3296abc5eaf74c72e3cb5cc5f763b5b9b17c2cad80c947004493fc552df"
+  }
+}

@@ -9,6 +9,7 @@ Unattended-Upgrade::Origins-Pattern {
 };
 
 // A new kernel only takes effect after a reboot.
-Unattended-Upgrade::Automatic-Reboot "true";
+// Off until OpenBao auto-unseals: a reboot leaves it sealed.
+Unattended-Upgrade::Automatic-Reboot "false";
 Unattended-Upgrade::Automatic-Reboot-WithUsers "true";
 Unattended-Upgrade::Automatic-Reboot-Time "{{ base_upgrade_reboot_time }}";

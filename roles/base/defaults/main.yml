@@ -18,7 +18,3 @@ base_packages:
   - lm-sensors
   - nvme-cli
   - smartmontools
-
-# SSH is reachable only from these networks; at least one entry is required.
-base_ssh_allow_ipv4: []
-base_ssh_allow_ipv6: []
