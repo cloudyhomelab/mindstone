@@ -11,7 +11,7 @@ Base configuration for a Debian 13 host.
 - Empty login banner: static motd emptied, dynamic motd scripts not executable
 - Key-only SSH, no root login; short login grace time, capped unauthenticated connections and sessions
 - Kernel hardening sysctls: kernel pointers, dmesg, perf, kexec, SysRq, ptrace, io_uring, ICMP redirects, source routing
-- nftables: inbound drop except established, loopback, ICMP, DHCP replies, SSH and listed services from allowed networks; forwarding dropped
+- nftables ruleset in `files/nftables.conf`
 - Periodic TRIM (`fstrim.timer`)
 - Admin tools; kitty terminfo
 
@@ -33,18 +33,3 @@ Base configuration for a Debian 13 host.
 | `base_apt_components` | `[main, non-free-firmware]` | APT components |
 | `base_upgrade_reboot_time` | `04:00` | Time of the automatic reboot after an upgrade that needs one |
 | `base_packages` | `htop`, `kitty-terminfo`, `lm-sensors`, `nvme-cli`, `smartmontools` | Extra packages |
-| `base_ssh_allow_ipv4` | `[]` | IPv4 networks allowed to reach SSH |
-| `base_ssh_allow_ipv6` | `[]` | IPv6 networks allowed to reach SSH |
-| `base_firewall_allow` | `[]` | Further inbound services; see below |
-
-At least one SSH network is required; the role fails otherwise.
-
-`base_firewall_allow` entries:
-
-| Key | Description |
-|---|---|
-| `name` | Comment in the ruleset |
-| `port` | Destination port |
-| `proto` | `tcp` or `udp` |
-| `ipv4` | IPv4 source networks; optional |
-| `ipv6` | IPv6 source networks; optional |

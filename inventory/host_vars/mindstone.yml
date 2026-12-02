@@ -1,13 +1,5 @@
 base_domain: ip.cloudyhome.net
 base_timezone: Europe/Helsinki
-base_ssh_allow_ipv4:
-  - 10.88.0.0/24
-base_firewall_allow:
-  - name: OpenBao
-    port: 8200
-    proto: tcp
-    ipv4:
-      - 10.88.0.0/24
 
 network_interfaces:
   - name: end0

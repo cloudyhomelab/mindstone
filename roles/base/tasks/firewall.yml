@@ -1,15 +1,10 @@
-- name: Refuse a firewall that blocks SSH
-  ansible.builtin.assert:
-    that: (base_ssh_allow_ipv4 + base_ssh_allow_ipv6) | length > 0
-    fail_msg: Set base_ssh_allow_ipv4 or base_ssh_allow_ipv6
-
 - name: Install nftables
   ansible.builtin.apt:
     name: nftables
 
 - name: Write nftables ruleset
-  ansible.builtin.template:
-    src: nftables.conf.j2
+  ansible.builtin.copy:
+    src: nftables.conf
     dest: /etc/nftables.conf
     owner: root
     group: root
